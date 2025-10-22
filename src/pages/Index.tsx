@@ -4,10 +4,14 @@ import { useNavigate } from "react-router-dom";
 import { Cpu, Zap, BarChart3 } from "lucide-react";
 import { useState } from "react";
 import AlgorithmInfoDialog from "@/components/AlgorithmInfoDialog";
+import VisualizationInfoDialog from "@/components/VisualizationInfoDialog";
+import PerformanceInfoDialog from "@/components/PerformanceInfoDialog";
 
 const Index = () => {
   const navigate = useNavigate();
   const [isAlgorithmInfoOpen, setIsAlgorithmInfoOpen] = useState(false);
+  const [isVisualizationInfoOpen, setIsVisualizationInfoOpen] = useState(false);
+  const [isPerformanceInfoOpen, setIsPerformanceInfoOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-background overflow-hidden">
@@ -86,19 +90,19 @@ const Index = () => {
                 icon: Cpu,
                 title: "Interactive Visualization",
                 description: "Watch page replacements happen in real-time with smooth animations",
-                clickable: false,
+                onClick: () => setIsVisualizationInfoOpen(true),
               },
               {
                 icon: Zap,
                 title: "Multiple Algorithms",
                 description: "Compare FIFO, LRU, and Optimal algorithms side by side",
-                clickable: true,
+                onClick: () => setIsAlgorithmInfoOpen(true),
               },
               {
                 icon: BarChart3,
                 title: "Performance Metrics",
                 description: "Analyze page faults, hit ratios, and efficiency scores",
-                clickable: false,
+                onClick: () => setIsPerformanceInfoOpen(true),
               },
             ].map((feature, index) => (
               <motion.div
@@ -106,10 +110,8 @@ const Index = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.2 + index * 0.1, duration: 0.6 }}
-                onClick={feature.clickable ? () => setIsAlgorithmInfoOpen(true) : undefined}
-                className={`group p-6 rounded-2xl bg-card/50 backdrop-blur-sm border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-card ${
-                  feature.clickable ? 'cursor-pointer hover:scale-105' : ''
-                }`}
+                onClick={feature.onClick}
+                className="group p-6 rounded-2xl bg-card/50 backdrop-blur-sm border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-card cursor-pointer hover:scale-105"
               >
                 <div className="w-12 h-12 rounded-xl bg-gradient-primary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
                   <feature.icon className="w-6 h-6 text-primary-foreground" />
@@ -128,8 +130,10 @@ const Index = () => {
       <div className="fixed top-20 left-10 w-72 h-72 bg-primary/20 rounded-full blur-3xl animate-glow-pulse" />
       <div className="fixed bottom-20 right-10 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-glow-pulse" style={{ animationDelay: '1s' }} />
       
-      {/* Algorithm Info Dialog */}
+      {/* Info Dialogs */}
       <AlgorithmInfoDialog open={isAlgorithmInfoOpen} onOpenChange={setIsAlgorithmInfoOpen} />
+      <VisualizationInfoDialog open={isVisualizationInfoOpen} onOpenChange={setIsVisualizationInfoOpen} />
+      <PerformanceInfoDialog open={isPerformanceInfoOpen} onOpenChange={setIsPerformanceInfoOpen} />
     </div>
   );
 };
