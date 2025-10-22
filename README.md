@@ -1,18 +1,14 @@
-# Welcome to your Lovable project
+# Welcome to MY project
 
 ## Project info
 
-**URL**: https://lovable.dev/projects/aaecaa23-5d75-4870-b59a-e1d866729286
+The Page Replacement Algorithm Visualizer is a modern, interactive web-based application that demonstrates how different Operating System Page Replacement Algorithms (like FIFO, LRU, and Optimal) work.
+
+It provides a beautiful and intuitive UI, helping students and developers understand the concept of page faults, memory frames, and replacement policies through animations and interactive visualization.
 
 ## How can I edit this code?
 
 There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/aaecaa23-5d75-4870-b59a-e1d866729286) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
 
 **Use your preferred IDE**
 
@@ -59,15 +55,3 @@ This project is built with:
 - React
 - shadcn-ui
 - Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/aaecaa23-5d75-4870-b59a-e1d866729286) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
