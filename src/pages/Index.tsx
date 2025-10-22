@@ -2,9 +2,12 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { Cpu, Zap, BarChart3 } from "lucide-react";
+import { useState } from "react";
+import AlgorithmInfoDialog from "@/components/AlgorithmInfoDialog";
 
 const Index = () => {
   const navigate = useNavigate();
+  const [isAlgorithmInfoOpen, setIsAlgorithmInfoOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-background overflow-hidden">
@@ -83,16 +86,19 @@ const Index = () => {
                 icon: Cpu,
                 title: "Interactive Visualization",
                 description: "Watch page replacements happen in real-time with smooth animations",
+                clickable: false,
               },
               {
                 icon: Zap,
                 title: "Multiple Algorithms",
                 description: "Compare FIFO, LRU, and Optimal algorithms side by side",
+                clickable: true,
               },
               {
                 icon: BarChart3,
                 title: "Performance Metrics",
                 description: "Analyze page faults, hit ratios, and efficiency scores",
+                clickable: false,
               },
             ].map((feature, index) => (
               <motion.div
@@ -100,7 +106,10 @@ const Index = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.2 + index * 0.1, duration: 0.6 }}
-                className="group p-6 rounded-2xl bg-card/50 backdrop-blur-sm border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-card"
+                onClick={feature.clickable ? () => setIsAlgorithmInfoOpen(true) : undefined}
+                className={`group p-6 rounded-2xl bg-card/50 backdrop-blur-sm border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-card ${
+                  feature.clickable ? 'cursor-pointer hover:scale-105' : ''
+                }`}
               >
                 <div className="w-12 h-12 rounded-xl bg-gradient-primary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
                   <feature.icon className="w-6 h-6 text-primary-foreground" />
@@ -118,6 +127,9 @@ const Index = () => {
       {/* Decorative elements */}
       <div className="fixed top-20 left-10 w-72 h-72 bg-primary/20 rounded-full blur-3xl animate-glow-pulse" />
       <div className="fixed bottom-20 right-10 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-glow-pulse" style={{ animationDelay: '1s' }} />
+      
+      {/* Algorithm Info Dialog */}
+      <AlgorithmInfoDialog open={isAlgorithmInfoOpen} onOpenChange={setIsAlgorithmInfoOpen} />
     </div>
   );
 };
